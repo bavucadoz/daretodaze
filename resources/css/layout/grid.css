@@ -31,7 +31,9 @@
         grid-column: span var(--md);
     }
 
+    .md-2 { --md: 2; }
     .md-3 { --md: 3; }
+    .md-4 { --md: 4; }
     .md-6 { --md: 6; }
 }
 
@@ -56,4 +58,8 @@
     .lg-start-3 { --lg-start: 3; }
     .lg-start-4 { --lg-start: 4; }
     .lg-start-5 { --lg-start: 5; }
+    .lg-start-6 { --lg-start: 6; }
+    .lg-start-7 { --lg-start: 7; }
+    .lg-start-8 { --lg-start: 8; }
+    .lg-start-9 { --lg-start: 9; }
 }

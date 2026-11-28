@@ -1,0 +1,148 @@
+/* ---------- Hero berwarna edisi ---------- */
+.home-hero {
+    padding-block: var(--space-8) var(--space-7);
+    background: var(--issue-bg, var(--color-obsidian));
+    color: var(--issue-text, var(--color-ivory));
+}
+
+.home-hero a {
+    text-decoration: none;
+}
+
+.home-hero__grid {
+    align-items: end;
+}
+
+.home-hero__story {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+}
+
+.home-hero__issue {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+}
+
+.home-hero .headline a:hover,
+.home-hero .headline a:focus-visible,
+.home-hero__issue a:hover,
+.home-hero__issue a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+}
+
+/* Sampul menjorok keluar dari blok berwarna */
+.home-hero__cover {
+    position: relative;
+    margin-bottom: calc(var(--space-9) * -1);
+}
+
+.home-hero__cover img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+/* Beri ruang agar bagian setelah hero tidak tertimpa sampul */
+.home-hero + .section {
+    padding-top: calc(var(--space-9) + var(--space-6));
+}
+
+/* ---------- Kepala bagian ---------- */
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+    .home-offset {
+        margin-top: var(--space-8);
+    }
+}
+
+/* ---------- Daftar tipografis ---------- */
+.story-index {
+    margin-top: var(--space-8);
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.story-index__item {
+    position: relative;
+    display: grid;
+    gap: var(--space-2) var(--gutter);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-line);
+}
+
+.story-index__title {
+    font-size: var(--text-3xl);
+}
+
+.story-index__title a {
+    text-decoration: none;
+}
+
+/* Seluruh baris bisa diklik lewat satu tautan */
+.story-index__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.story-index__item:hover .story-index__title a,
+.story-index__title a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.12em;
+}
+
+@media (min-width: 1024px) {
+    .story-index__item {
+        grid-template-columns: 2fr 7fr 3fr;
+        align-items: baseline;
+    }
+
+    .story-index__who {
+        text-align: right;
+    }
+}
+
+/* ---------- Pratinjau arsip ---------- */
+.archive-preview {
+    padding: 0;
+    list-style: none;
+}
+
+.archive-preview__item a {
+    display: block;
+    text-decoration: none;
+}
+
+.archive-preview__item img {
+    width: 100%;
+    object-fit: cover;
+    background: var(--color-line);
+}
+
+.archive-preview__item .meta {
+    margin-top: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+    .archive-preview__item:nth-child(2) {
+        margin-top: var(--space-8);
+    }
+
+    .archive-preview__item:nth-child(3) {
+        margin-top: var(--space-6);
+    }
+}
