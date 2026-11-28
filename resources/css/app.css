@@ -6,3 +6,6 @@
 @import './components/header.css';
 @import './components/language-switcher.css';
 @import './components/footer.css';
+@import './components/button.css';
+@import './components/issue-cover.css';
+@import './components/article-card.css';

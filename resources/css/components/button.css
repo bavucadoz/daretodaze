@@ -1,0 +1,53 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap-target);
+    padding-inline: var(--space-5);
+    border: 1px solid var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out);
+}
+
+.button--primary {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+.button--primary:hover {
+    background: transparent;
+    color: var(--color-text);
+}
+
+.button--secondary {
+    background: transparent;
+    color: var(--color-text);
+}
+
+.button--secondary:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+/* Dipakai di atas warna edisi: mengikuti variabel tema edisi */
+.button--inverse {
+    background: var(--issue-text, var(--color-ivory));
+    color: var(--issue-bg, var(--color-obsidian));
+    border-color: var(--issue-text, var(--color-ivory));
+}
+
+.button--inverse:hover {
+    background: transparent;
+    color: var(--issue-text, var(--color-ivory));
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}

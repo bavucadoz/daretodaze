@@ -1,0 +1,31 @@
+/* Warna edisi hanya berlaku di dalam elemen ini, tidak bocor ke seluruh situs */
+.issue-cover {
+    padding-block: var(--space-8);
+    background: var(--issue-bg, var(--color-obsidian));
+    color: var(--issue-text, var(--color-ivory));
+}
+
+.issue-cover__grid {
+    align-items: end;
+}
+
+.issue-cover__image img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.issue-cover__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 2px solid var(--issue-accent, var(--color-accent));
+}
+
+.issue-cover__number,
+.issue-cover__date {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+}
