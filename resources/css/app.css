@@ -9,4 +9,6 @@
 @import './components/button.css';
 @import './components/issue-cover.css';
 @import './components/article-card.css';
+@import './components/pagination.css';
 @import './pages/home.css';
+@import './pages/stories.css';

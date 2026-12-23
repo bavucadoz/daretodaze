@@ -2,8 +2,11 @@
 
 namespace App\Support;
 
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /**
  * SEMENTARA (Phase 3): data contoh agar halaman publik bisa dibangun sebelum database ada.
@@ -14,7 +17,9 @@ use Illuminate\Support\Collection;
  */
 class SampleContent
 {
-    private const IMAGE = 'images/issues/issue-001-cover.jpg';
+    private const IMAGE1 = 'images/issues/Paula.png';
+    private const IMAGE2 = 'images/issues/Ava.png';
+    private const IMAGE3 = 'images/issues/Hanna.jpg';
 
     private const ALT = 'Cover of DARETODAZE issue 001: a woman in a cream tweed jacket holds a red payphone inside a London telephone box at sunset.';
 
@@ -26,7 +31,7 @@ class SampleContent
             'issue_number' => '001',
             'theme' => 'The art of being classic.',
             'published_at' => Carbon::parse('2026-11-01'),
-            'cover_url' => asset(self::IMAGE),
+            'cover_url' => asset(self::IMAGE1),
             'cover_alt' => self::ALT,
             // Di Phase 4 string ini dibuat oleh model, setelah warna divalidasi.
             'theme_style' => '--issue-bg: #A50F0A; --issue-text: #FEFC09; --issue-accent: #F6F2E9;',
@@ -34,64 +39,93 @@ class SampleContent
     }
 
     /** @return Collection<int, object> */
-    public static function stories(): Collection
+    public static function categories(): Collection
+    {
+        return collect([
+            ['Fashion', 'fashion'],
+            ['Digital fashion', 'digital-fashion'],
+            ['Visual art', 'visual-art'],
+            ['Culture', 'culture'],
+            ['Digital culture', 'digital-culture'],
+        ])->map(fn (array $row) => (object) ['name' => $row[0], 'slug' => $row[1]])->values();
+    }
+
+    /** @return Collection<int, object> */
+    public static function allStories(): Collection
     {
         $issue = self::issue();
+        $categories = self::categories()->keyBy('slug');
 
-        $mira = (object) ['name' => 'Matthew Samodera'];
-        $tomo = (object) ['name' => 'Bayu Samodera'];
-        $sekar = (object) ['name' => 'Arya Samodera'];
-
-        $story = fn (string $title, string $slug, string $excerpt, string $category, object $author, string $date, bool $withImage = true) => (object) [
-            'title' => $title,
-            'slug' => $slug,
-            'excerpt' => $excerpt,
-            'category' => (object) ['name' => $category],
-            'contributor' => $author,
-            'issue' => $issue,
-            'published_at' => Carbon::parse($date),
-            'cover_url' => $withImage ? asset(self::IMAGE) : null,
-            'cover_alt' => $withImage ? self::ALT : '',
+        $authors = [
+            'mira' => (object) ['name' => 'Mira Alvarenga'],
+            'tomo' => (object) ['name' => 'Tomo Hirasawa'],
+            'sekar' => (object) ['name' => 'Sekar Wulandari'],
         ];
 
-        return collect([
-            $story(
-                'A Call to Elegance',
-                'a-call-to-elegance',
-                'A woman, a moment, a timeless story: on dressing classic while everything online moves fast.',
-                'Fashion', $mira, '2026-11-02',
-            ),
-            $story(
-                'Well, Hello, Darling: The Art of Being Classic',
-                'well-hello-darling',
-                'Cream tweed, gold buttons and a red payphone. Why the oldest silhouettes keep returning.',
-                'Fashion', $sekar, '2026-11-04',
-            ),
-            $story(
-                'Avatars Learn to Tailor',
-                'avatars-learn-to-tailor',
-                'Digital wardrobes are borrowing the discipline of the atelier, one seam at a time.',
-                'Digital fashion', $tomo, '2026-11-06',
-            ),
-            $story(
-                'Notes on Wearing Red',
-                'notes-on-wearing-red',
-                'A colour that refuses to be background.',
-                'Visual art', $sekar, '2026-11-08', false,
-            ),
-            $story(
-                'The Last Telephone Box',
-                'the-last-telephone-box',
-                'Street furniture as set design: how obsolete objects become the most modern props.',
-                'Culture', $mira, '2026-11-09', false,
-            ),
-            $story(
-                'Who Owns a Silhouette?',
-                'who-owns-a-silhouette',
-                'Copying, citing and credit in the age of the screenshot.',
-                'Digital culture', $tomo, '2026-11-10', false,
-            ),
+        // [judul, slug, kutipan, kategori, penulis, tanggal, bergambar?]
+        $rows = [
+            ['A Call to Elegance', 'a-call-to-elegance', 'A woman, a moment, a timeless story: on dressing classic while everything online moves fast.', 'fashion', 'mira', '2026-11-02', true],
+            ['Well, Hello, Darling: The Art of Being Classic', 'well-hello-darling', 'Cream tweed, gold buttons and a red payphone. Why the oldest silhouettes keep returning.', 'fashion', 'sekar', '2026-11-04', true],
+            ['Avatars Learn to Tailor', 'avatars-learn-to-tailor', 'Digital wardrobes are borrowing the discipline of the atelier, one seam at a time.', 'digital-fashion', 'tomo', '2026-11-06', true],
+            ['Notes on Wearing Red', 'notes-on-wearing-red', 'A colour that refuses to be background.', 'visual-art', 'sekar', '2026-11-08', false],
+            ['The Last Telephone Box', 'the-last-telephone-box', 'Street furniture as set design: how obsolete objects become the most modern props.', 'culture', 'mira', '2026-11-09', false],
+            ['Who Owns a Silhouette?', 'who-owns-a-silhouette', 'Copying, citing and credit in the age of the screenshot.', 'digital-culture', 'tomo', '2026-11-10', false],
+            ['Tweed After Midnight', 'tweed-after-midnight', 'Evening wear borrows from the daytime wardrobe, and nobody seems to mind.', 'fashion', 'mira', '2026-10-30', true],
+            ['A Dress Without a Hem', 'a-dress-without-a-hem', 'A garment that cannot fray, tear or wear out still has to be convincing.', 'digital-fashion', 'tomo', '2026-10-27', true],
+            ['The Gold Button Question', 'the-gold-button-question', 'Small hardware, large opinions: the case for decoration that does a job.', 'fashion', 'sekar', '2026-10-24', false],
+            ['Painting With Light, Rendering With Math', 'painting-with-light', 'Illustrators who work in software are rediscovering the studio.', 'visual-art', 'tomo', '2026-10-21', true],
+            ['Why Nostalgia Sells', 'why-nostalgia-sells', 'The past is a very good stylist, and it never asks for credit.', 'culture', 'mira', '2026-10-18', false],
+            ['The Profile Picture as Portrait', 'profile-picture-as-portrait', 'A thumbnail is the smallest cover you will ever art-direct.', 'digital-culture', 'sekar', '2026-10-15', true],
+            ['Slow Looking at Fast Fashion', 'slow-looking-at-fast-fashion', 'What changes when you study a trend for an hour instead of a second.', 'fashion', 'mira', '2026-10-12', false],
+            ['Avatar Etiquette', 'avatar-etiquette', 'Unwritten rules for meeting, complimenting and dressing alongside other people online.', 'digital-culture', 'tomo', '2026-10-09', false],
+        ];
+
+        return collect($rows)->map(fn (array $row) => (object) [
+            'title' => $row[0],
+            'slug' => $row[1],
+            'excerpt' => $row[2],
+            'category' => $categories[$row[3]],
+            'contributor' => $authors[$row[4]],
+            'issue' => $issue,
+            'published_at' => Carbon::parse($row[5]),
+            'cover_url' => $row[6] ? asset(self::IMAGE2) : null,
+            'cover_alt' => $row[6] ? self::ALT : '',
         ]);
+    }
+
+    /** Enam cerita pertama, dipakai beranda. */
+    public static function stories(): Collection
+    {
+        return self::allStories()->take(6)->values();
+    }
+
+    /**
+     * Meniru query Phase 6: hanya cerita terbit, urut terbaru, filter kategori,
+     * pencarian judul/kutipan, lalu dipaginasi.
+     */
+    public static function paginateStories(?string $categorySlug, ?string $search, int $perPage = 9): LengthAwarePaginator
+    {
+        $needle = $search ? Str::lower($search) : null;
+
+        $items = self::allStories()
+            ->sortByDesc(fn (object $story) => $story->published_at->timestamp)
+            ->when($categorySlug, fn (Collection $stories) => $stories->filter(
+                fn (object $story) => $story->category->slug === $categorySlug
+            ))
+            ->when($needle, fn (Collection $stories) => $stories->filter(
+                fn (object $story) => Str::contains(Str::lower($story->title . ' ' . $story->excerpt), $needle)
+            ))
+            ->values();
+
+        $page = Paginator::resolveCurrentPage();
+
+        return new LengthAwarePaginator(
+            $items->forPage($page, $perPage)->values(),
+            $items->count(),
+            $perPage,
+            $page,
+            ['path' => Paginator::resolveCurrentPath()],
+        );
     }
 
     /** @return Collection<int, object> */
@@ -100,7 +134,7 @@ class SampleContent
         $item = fn (string $title, string $credit, string $ratio, string $focus) => (object) [
             'title' => $title,
             'credit' => $credit,
-            'image_url' => asset(self::IMAGE),
+            'image_url' => asset(self::IMAGE3),
             'image_alt' => 'Detail from the issue 001 cover.',
             // Hanya untuk contoh: memotong foto cover di bagian berbeda.
             'ratio' => $ratio,

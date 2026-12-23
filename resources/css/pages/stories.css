@@ -1,0 +1,96 @@
+.page-head {
+    padding-block: var(--space-8) var(--space-6);
+}
+
+.page-head .lead {
+    max-width: 40ch;
+    margin-top: var(--space-4);
+}
+
+/* Filter dan pencarian */
+.story-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    padding-block: var(--space-3);
+    border-block: 1px solid var(--color-line);
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+}
+
+.category-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.category-list a:hover,
+.category-list a[aria-current='true'] {
+    text-decoration-color: var(--color-accent);
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.search input[type='search'] {
+    min-width: min(100%, 16rem);
+    min-height: var(--tap-target);
+    padding-inline: 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-text);
+    border-radius: 0;
+    appearance: none;
+    font-size: var(--text-base);
+}
+
+.search input::placeholder {
+    color: var(--color-muted);
+}
+
+/* Jumlah hasil */
+.story-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-block: var(--space-4) var(--space-6);
+}
+
+.story-status__clear {
+    font-size: var(--text-sm);
+}
+
+/* Ritme kartu: kartu tengah turun sedikit di setiap baris (desktop) */
+@media (min-width: 1024px) {
+    .story-grid > :nth-child(3n + 2) {
+        margin-top: var(--space-7);
+    }
+}
+
+/* Hasil kosong */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    max-width: var(--reading-width);
+    padding-block: var(--space-8);
+}
