@@ -25,7 +25,16 @@
 }
 
 .issue-cover__number,
-.issue-cover__date {
+.issue-cover__date,
+.issue-cover__credit {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
+}
+
+.issue-cover__credit {
+    margin-top: var(--space-2);
+}
+
+.issue-cover__body {
+    max-width: 44ch;
 }

@@ -3,6 +3,7 @@
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Public\ArticleController;
 use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\IssueController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,11 @@ Route::middleware(SetLocale::class)->group(function () {
     Route::get('/stories/{slug}', [ArticleController::class, 'show'])
         ->where('slug', '[a-z0-9\-]+')
         ->name('stories.show');
+
+    Route::get('/issues', [IssueController::class, 'index'])->name('issues.index');
+    Route::get('/issues/{slug}', [IssueController::class, 'show'])
+        ->where('slug', '[a-z0-9\-]+')
+        ->name('issues.show');
 
     // Styleguide komponen, hanya tersedia di lingkungan lokal.
     if (app()->environment('local')) {

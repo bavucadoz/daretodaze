@@ -3,6 +3,7 @@
     'title',
     'image',
     'alt',
+    'credit' => null,
     'theme' => null,
     'date' => null,
     'href' => null,
@@ -29,6 +30,10 @@
         <div class="grid issue-cover__grid">
             <div class="issue-cover__image lg-5">
                 <img src="{{ $image }}" alt="{{ $alt }}" width="960" height="1280" fetchpriority="high">
+
+                @if ($credit)
+                    <p class="issue-cover__credit">{{ $credit }}</p>
+                @endif
             </div>
 
             <div class="issue-cover__text lg-6 lg-start-7">
@@ -42,6 +47,10 @@
 
                 @if ($monthYear)
                     <p class="issue-cover__date">{{ $monthYear }}</p>
+                @endif
+
+                @if (! $slot->isEmpty())
+                    <div class="issue-cover__body">{{ $slot }}</div>
                 @endif
 
                 @if ($href)

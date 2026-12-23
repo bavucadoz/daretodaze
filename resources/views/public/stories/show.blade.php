@@ -49,19 +49,21 @@
         </div>
     </article>
 
-    {{-- Warna edisi hanya berlaku di dalam blok ini --}}
-    <section class="story-issue" style="{{ $story->issue->theme_style }}">
-        <div class="container story-issue__inner">
-            <p>
-                {{ __('story.from_issue') }}
-                <a href="{{ url('/issues/' . $story->issue->slug) }}">
-                    {{ __('issue.label', ['number' => $story->issue->issue_number]) }}, {{ $story->issue->title }}
-                </a>
-            </p>
+    {{-- Cerita boleh terbit tanpa edisi. Warna edisi hanya berlaku di dalam blok ini. --}}
+    @if ($story->issue)
+        <section class="story-issue" style="{{ $story->issue->theme_style }}">
+            <div class="container story-issue__inner">
+                <p>
+                    {{ __('story.from_issue') }}
+                    <a href="{{ route('issues.show', $story->issue->slug) }}">
+                        {{ __('issue.label', ['number' => $story->issue->issue_number]) }}, {{ $story->issue->title }}
+                    </a>
+                </p>
 
-            <x-button variant="inverse" :href="url('/issues/' . $story->issue->slug)">{{ __('issue.view') }}</x-button>
-        </div>
-    </section>
+                <x-button variant="inverse" :href="route('issues.show', $story->issue->slug)">{{ __('issue.view') }}</x-button>
+            </div>
+        </section>
+    @endif
 
     @if ($related->isNotEmpty())
         <section class="section" aria-labelledby="related-title">

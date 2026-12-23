@@ -1,0 +1,158 @@
+/* ---------- Daftar edisi: pita warna selebar layar ---------- */
+.issue-band {
+    position: relative;
+    padding-block: var(--space-8);
+    background: var(--issue-bg, var(--color-obsidian));
+    color: var(--issue-text, var(--color-ivory));
+}
+
+.issue-band__grid {
+    align-items: end;
+}
+
+.issue-band__cover img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.issue-band__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+}
+
+.issue-band__meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+}
+
+.issue-band__link {
+    text-decoration: none;
+}
+
+/* Seluruh pita bisa diklik lewat satu tautan di judul */
+.issue-band__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.issue-band:hover .issue-band__link,
+.issue-band__link:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+}
+
+/* Garis fokus mengikuti seluruh pita, bukan hanya judul */
+.issue-band__link:focus-visible {
+    outline: none;
+}
+
+.issue-band:has(.issue-band__link:focus-visible) {
+    outline: 3px solid var(--issue-text, var(--color-ivory));
+    outline-offset: -8px;
+}
+
+/* Edisi genap: sampul pindah ke kanan */
+@media (min-width: 1024px) {
+    .issue-band__cover,
+    .issue-band__text {
+        grid-row: 1;
+    }
+
+    .issue-band--flip .issue-band__cover {
+        grid-column: 9 / span 4;
+    }
+
+    .issue-band--flip .issue-band__text {
+        grid-column: 1 / span 6;
+    }
+}
+
+/* ---------- Isi edisi: urutan baca ---------- */
+.contents {
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--color-line);
+    counter-reset: entry;
+}
+
+.contents__item {
+    position: relative;
+    display: grid;
+    gap: var(--space-2) var(--gutter);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-line);
+    counter-increment: entry;
+}
+
+/* Nomor dibuat CSS, karena <ol> sudah memberi tahu screen reader bahwa ini urutan */
+.contents__item::before {
+    content: counter(entry, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}
+
+.contents__title {
+    font-size: var(--text-3xl);
+}
+
+.contents__title a {
+    text-decoration: none;
+}
+
+.contents__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.contents__item:hover .contents__title a,
+.contents__title a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.12em;
+}
+
+@media (min-width: 1024px) {
+    .contents__item {
+        grid-template-columns: 1fr 8fr 3fr;
+        align-items: baseline;
+    }
+
+    .contents__who {
+        text-align: right;
+    }
+}
+
+/* ---------- Edisi lainnya ---------- */
+.issue-thumbs {
+    padding: 0;
+    list-style: none;
+}
+
+.issue-thumbs a {
+    display: block;
+    text-decoration: none;
+}
+
+.issue-thumbs img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: var(--color-line);
+}
+
+.issue-thumbs .meta {
+    margin-top: var(--space-2);
+}
+
+.issue-thumbs a:hover .meta,
+.issue-thumbs a:focus-visible .meta {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
