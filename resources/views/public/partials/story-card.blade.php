@@ -4,7 +4,7 @@
 
 <x-article-card
     :class="$class ?? ''"
-    :href="url('/stories/' . $story->slug)"
+    :href="route('stories.show', $story->slug)"
     :image="$story->cover_url"
     :alt="$story->cover_alt"
     :category="$story->category->name"

@@ -17,11 +17,17 @@ use Illuminate\Support\Str;
  */
 class SampleContent
 {
-    private const IMAGE1 = 'images/issues/Paula.png';
-    private const IMAGE2 = 'images/issues/Ava.png';
-    private const IMAGE3 = 'images/issues/Hanna.jpg';
+    private const ISSUE_IMAGE = 'images/issues/Paula.png';
 
-    private const ALT = 'Cover of DARETODAZE issue 001: a woman in a cream tweed jacket holds a red payphone inside a London telephone box at sunset.';
+    private const ISSUE_ALT = 'Cover of DARETODAZE issue 001, A Study in Elegance: a woman in a classic outfit holding a red telephone receiver inside a London telephone box.';
+
+    private const SAMPLE_IMAGES = [
+        'images/sample/Paula.png',
+        'images/sample/AvA.png',
+        'images/sample/Hanna.jpg',
+    ];
+
+    private const SAMPLE_CREDIT = 'DARETODAZE Studio (sample)';
 
     public static function issue(): object
     {
@@ -31,8 +37,8 @@ class SampleContent
             'issue_number' => '001',
             'theme' => 'The art of being classic.',
             'published_at' => Carbon::parse('2026-11-01'),
-            'cover_url' => asset(self::IMAGE1),
-            'cover_alt' => self::ALT,
+            'cover_url' => asset(self::ISSUE_IMAGE),
+            'cover_alt' => self::ISSUE_ALT,
             // Di Phase 4 string ini dibuat oleh model, setelah warna divalidasi.
             'theme_style' => '--issue-bg: #A50F0A; --issue-text: #FEFC09; --issue-accent: #F6F2E9;',
         ];
@@ -80,17 +86,48 @@ class SampleContent
             ['Avatar Etiquette', 'avatar-etiquette', 'Unwritten rules for meeting, complimenting and dressing alongside other people online.', 'digital-culture', 'tomo', '2026-10-09', false],
         ];
 
-        return collect($rows)->map(fn (array $row) => (object) [
-            'title' => $row[0],
-            'slug' => $row[1],
-            'excerpt' => $row[2],
-            'category' => $categories[$row[3]],
-            'contributor' => $authors[$row[4]],
-            'issue' => $issue,
-            'published_at' => Carbon::parse($row[5]),
-            'cover_url' => $row[6] ? asset(self::IMAGE2) : null,
-            'cover_alt' => $row[6] ? self::ALT : '',
-        ]);
+        $imageCount = 0;
+
+        return collect($rows)->map(function (array $row) use ($issue, $categories, $authors, &$imageCount) {
+            $image = null;
+
+            if ($row[6]) {
+                $image = self::SAMPLE_IMAGES[$imageCount % count(self::SAMPLE_IMAGES)];
+                $imageCount++;
+            }
+
+            return (object) [
+                'title' => $row[0],
+                'slug' => $row[1],
+                'excerpt' => $row[2],
+                'category' => $categories[$row[3]],
+                'contributor' => $authors[$row[4]],
+                'issue' => $issue,
+                'published_at' => Carbon::parse($row[5]),
+                'cover_url' => $image ? asset($image) : null,
+                'cover_alt' => $image ? "Cover-style illustration for “{$row[0]}”." : '',
+                'cover_credit' => self::SAMPLE_CREDIT,
+                'body' => self::body($row[0]),
+            ];
+        });
+    }
+
+    public static function findStory(string $slug): ?object
+    {
+        return self::allStories()->firstWhere('slug', $slug);
+    }
+
+    /** Cerita lain: kategori yang sama lebih dulu, lalu yang terbaru. */
+    public static function relatedTo(object $story, int $limit = 3): Collection
+    {
+        $others = self::allStories()
+            ->reject(fn (object $item) => $item->slug === $story->slug)
+            ->sortByDesc(fn (object $item) => $item->published_at->timestamp);
+
+        $sameCategory = $others->filter(fn (object $item) => $item->category->slug === $story->category->slug);
+        $rest = $others->reject(fn (object $item) => $item->category->slug === $story->category->slug);
+
+        return $sameCategory->concat($rest)->take($limit)->values();
     }
 
     /** Enam cerita pertama, dipakai beranda. */
@@ -131,20 +168,39 @@ class SampleContent
     /** @return Collection<int, object> */
     public static function archiveItems(): Collection
     {
-        $item = fn (string $title, string $credit, string $ratio, string $focus) => (object) [
+        $item = fn (string $title, string $credit, string $image) => (object) [
             'title' => $title,
             'credit' => $credit,
-            'image_url' => asset(self::IMAGE3),
-            'image_alt' => 'Detail from the issue 001 cover.',
-            // Hanya untuk contoh: memotong foto cover di bagian berbeda.
-            'ratio' => $ratio,
-            'focus' => $focus,
+            'image_url' => asset($image),
+            'image_alt' => "Sample illustration titled “{$title}”.",
         ];
 
         return collect([
-            $item('Face in the glass', 'Sekar Wulandari', '3 / 2', '50% 30%'),
-            $item('Gold buttons', 'Tomo Hirasawa', '3 / 2', '50% 58%'),
-            $item('Hem and handset', 'Mira Alvarenga', '1 / 1', '50% 78%'),
+            $item('Face in the glass', 'Sekar Wulandari', self::SAMPLE_IMAGES[0]),
+            $item('Gold buttons', 'Tomo Hirasawa', self::SAMPLE_IMAGES[1]),
+            $item('Hem and handset', 'Mira Alvarenga', self::SAMPLE_IMAGES[2]),
         ]);
+    }
+
+    /** Isi contoh dalam Markdown. Cerita sungguhan ditulis lewat panel admin (Phase 5). */
+    private static function body(string $title): string
+    {
+        return <<<MD
+        There is a moment, just before a look is photographed, when everyone in the room stops talking. The jacket sits right, the light holds, and for a second a decision made weeks earlier finally makes sense.
+
+        In “{$title}”, that second is the subject. Not the garment alone, and not the image alone, but the small negotiation between the two.
+
+        ## What the camera keeps
+
+        A silhouette has to survive being shrunk to the size of a thumbnail, and then it has to survive being looked at for an hour. Those are different tests, and the pieces that pass both tend to be the quiet ones: a clean line, a confident colour, one detail worth a second look.
+
+        > The best looks do not ask for attention. They simply refuse to be ignored.
+
+        ## Credit where it is due
+
+        Every image in this issue was made by someone, and their name belongs next to the work. That is not a courtesy. It is how a magazine tells its readers who to follow next.
+
+        *This is sample text for development. Real stories are written in the admin panel.*
+        MD;
     }
 }

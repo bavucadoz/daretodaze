@@ -3,9 +3,10 @@
     text-decoration: none;
 }
 
+/* Rasio 3:4 sama dengan sampul majalah, sehingga cover tampil utuh tanpa terpotong */
 .article-card__image {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
     background: var(--color-line);
 }

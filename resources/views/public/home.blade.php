@@ -11,12 +11,12 @@
             <div class="grid home-hero__grid">
                 <div class="home-hero__story lg-6">
                     <h2 class="headline" id="hero-title">
-                        <a href="{{ url('/stories/' . $featured->slug) }}">{{ $featured->title }}</a>
+                        <a href="{{ route('stories.show', $featured->slug) }}">{{ $featured->title }}</a>
                     </h2>
 
                     <p class="lead">{{ $featured->excerpt }}</p>
 
-                    <x-button variant="inverse" :href="url('/stories/' . $featured->slug)">
+                    <x-button variant="inverse" :href="route('stories.show', $featured->slug)">
                         {{ __('home.read_story') }}
                     </x-button>
 
@@ -42,7 +42,7 @@
         <div class="container">
             <div class="section-head">
                 <h2 class="title" id="latest-title">{{ __('home.latest') }}</h2>
-                <x-button variant="secondary" :href="url('/stories')">{{ __('home.all_stories') }}</x-button>
+                <x-button variant="secondary" :href="route('stories.index')">{{ __('home.all_stories') }}</x-button>
             </div>
 
             <div class="grid">
@@ -60,7 +60,7 @@
                         <p class="meta">{{ $story->category->name }}</p>
 
                         <h3 class="story-index__title">
-                            <a href="{{ url('/stories/' . $story->slug) }}">{{ $story->title }}</a>
+                            <a href="{{ route('stories.show', $story->slug) }}">{{ $story->title }}</a>
                         </h3>
 
                         <p class="meta story-index__who">
@@ -72,7 +72,7 @@
         </div>
     </section>
 
-    {{-- 3. Pratinjau arsip visual: gambar lebar dengan tinggi tidak sama --}}
+    {{-- 3. Pratinjau arsip visual: lebar kolom berbeda membuat tinggi gambar berbeda --}}
     <section class="section" aria-labelledby="archive-title">
         <div class="container">
             <div class="section-head">
@@ -84,10 +84,8 @@
                 @foreach ($archive as $item)
                     <li class="archive-preview__item {{ ['md-3 lg-5', 'md-3 lg-4', 'md-2 lg-3'][$loop->index] }}">
                         <a href="{{ url('/archive') }}">
-                            {{-- SEMENTARA: style hanya untuk memotong foto contoh. Dibuang di Phase 4. --}}
                             <img src="{{ $item->image_url }}" alt="{{ $item->image_alt }}" loading="lazy"
-                                 width="960" height="1280"
-                                 style="aspect-ratio: {{ $item->ratio }}; object-position: {{ $item->focus }};">
+                                 width="960" height="1280">
                             <p class="meta">{{ $item->title }}, {{ $item->credit }}</p>
                         </a>
                     </li>

@@ -32,4 +32,25 @@ class ArticleController extends Controller
             'filtered' => $category !== null || $search !== '',
         ]);
     }
+
+    public function show(string $slug): View
+    {
+        $story = SampleContent::findStory($slug);
+
+        // Cerita yang tidak ada (di Phase 4: juga yang masih draft) menghasilkan 404.
+        abort_if($story === null, 404);
+
+        // HTML mentah di dalam Markdown dibuang, dan tautan berbahaya ditolak.
+        $bodyHtml = Str::markdown($story->body, [
+            'html_input' => 'strip',
+            'allow_unsafe_links' => false,
+        ]);
+
+        return view('public.stories.show', [
+            'story' => $story,
+            'bodyHtml' => $bodyHtml,
+            'readingMinutes' => max(1, (int) ceil(str_word_count(strip_tags($bodyHtml)) / 200)),
+            'related' => SampleContent::relatedTo($story),
+        ]);
+    }
 }

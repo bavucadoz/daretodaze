@@ -12,3 +12,5 @@
 @import './components/pagination.css';
 @import './pages/home.css';
 @import './pages/stories.css';
+@import './pages/story.css';
+@import './pages/error.css';

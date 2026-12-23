@@ -1,0 +1,11 @@
+.error-page {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding-block: var(--space-9);
+}
+
+.error-page .lead {
+    max-width: 36ch;
+}
