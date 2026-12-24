@@ -1,0 +1,31 @@
+.about-list {
+    padding-bottom: var(--space-8);
+}
+
+.about-list__row {
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-line);
+}
+
+.about-list__row:last-child {
+    border-bottom: 1px solid var(--color-line);
+}
+
+.about-list dt {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.about-list dd {
+    max-width: 52ch;
+    margin: 0;
+    font-size: var(--text-lg);
+    line-height: 1.7;
+}
+
+.about-list dd a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}

@@ -1,0 +1,39 @@
+.archive-grid {
+    align-items: start;
+    padding: 0 0 var(--space-8);
+    list-style: none;
+}
+
+.archive-item a {
+    display: block;
+}
+
+.archive-item img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: var(--color-line);
+}
+
+.archive-item__title {
+    margin-top: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.archive-item .meta {
+    margin-top: var(--space-1);
+}
+
+/* Posisi vertikal bergantian, supaya baris tidak terlihat seperti rak */
+@media (min-width: 1024px) {
+    .archive-item:nth-child(3n + 2) {
+        margin-top: var(--space-7);
+    }
+
+    .archive-item:nth-child(3n) {
+        margin-top: var(--space-4);
+    }
+}

@@ -1,15 +1,15 @@
 @php
     $links = [
-        ['label' => __('nav.stories'), 'href' => url('/stories'), 'match' => 'stories*'],
-        ['label' => __('nav.issues'),  'href' => url('/issues'),  'match' => 'issues*'],
-        ['label' => __('nav.archive'), 'href' => url('/archive'), 'match' => 'archive*'],
-        ['label' => __('nav.about'),   'href' => url('/about'),   'match' => 'about'],
+        ['label' => __('nav.stories'), 'href' => route('stories.index'), 'match' => 'stories*'],
+        ['label' => __('nav.issues'),  'href' => route('issues.index'),  'match' => 'issues*'],
+        ['label' => __('nav.archive'), 'href' => route('archive.index'), 'match' => 'archive*'],
+        ['label' => __('nav.about'),   'href' => route('about'),         'match' => 'about'],
     ];
 @endphp
 
 <header class="site-header">
     <div class="container site-header__inner">
-        <a class="site-header__brand" href="{{ url('/') }}" aria-label="{{ config('app.name') }}, {{ __('nav.home') }}">
+        <a class="site-header__brand" href="{{ route('home') }}" aria-label="{{ config('app.name') }}, {{ __('nav.home') }}">
             {{ config('app.name') }}
         </a>
 

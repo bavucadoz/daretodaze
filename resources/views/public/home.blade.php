@@ -21,14 +21,14 @@
                     </x-button>
 
                     <p class="home-hero__issue">
-                        <a href="{{ url('/issues/' . $issue->slug) }}">
+                        <a href="{{ route('issues.show', $issue->slug) }}">
                             {{ __('issue.label', ['number' => $issue->issue_number]) }}, {{ $issue->title }}
                         </a>
                     </p>
                 </div>
 
                 <div class="home-hero__cover md-3 lg-4 lg-start-9">
-                    <a href="{{ url('/issues/' . $issue->slug) }}">
+                    <a href="{{ route('issues.show', $issue->slug) }}">
                         <img src="{{ $issue->cover_url }}" alt="{{ $issue->cover_alt }}"
                              width="960" height="1280" fetchpriority="high">
                     </a>
@@ -77,13 +77,13 @@
         <div class="container">
             <div class="section-head">
                 <h2 class="title" id="archive-title">{{ __('home.archive') }}</h2>
-                <x-button variant="secondary" :href="url('/archive')">{{ __('home.open_archive') }}</x-button>
+                <x-button variant="secondary" :href="route('archive.index')">{{ __('home.open_archive') }}</x-button>
             </div>
 
             <ul class="grid archive-preview" role="list">
                 @foreach ($archive as $item)
                     <li class="archive-preview__item {{ ['md-3 lg-5', 'md-3 lg-4', 'md-2 lg-3'][$loop->index] }}">
-                        <a href="{{ url('/archive') }}">
+                        <a href="{{ route('archive.index') }}">
                             <img src="{{ $item->image_url }}" alt="{{ $item->image_alt }}" loading="lazy"
                                  width="960" height="1280">
                             <p class="meta">{{ $item->title }}, {{ $item->credit }}</p>

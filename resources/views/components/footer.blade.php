@@ -11,16 +11,16 @@
             <nav class="lg-3" aria-label="{{ __('footer.explore') }}">
                 <h2 class="site-footer__heading">{{ __('footer.explore') }}</h2>
                 <ul role="list">
-                    <li><a href="{{ url('/stories') }}">{{ __('nav.stories') }}</a></li>
-                    <li><a href="{{ url('/issues') }}">{{ __('nav.issues') }}</a></li>
-                    <li><a href="{{ url('/archive') }}">{{ __('nav.archive') }}</a></li>
+                    <li><a href="{{ route('stories.index') }}">{{ __('nav.stories') }}</a></li>
+                    <li><a href="{{ route('issues.index') }}">{{ __('nav.issues') }}</a></li>
+                    <li><a href="{{ route('archive.index') }}">{{ __('nav.archive') }}</a></li>
                 </ul>
             </nav>
 
             <nav class="lg-3" aria-label="{{ __('footer.about') }}">
                 <h2 class="site-footer__heading">{{ __('footer.about') }}</h2>
                 <ul role="list">
-                    <li><a href="{{ url('/about') }}">{{ __('nav.about') }}</a></li>
+                    <li><a href="{{ route('about') }}">{{ __('nav.about') }}</a></li>
                 </ul>
             </nav>
         </div>
